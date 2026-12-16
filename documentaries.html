@@ -2,20 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#100e0c">
+<meta name="theme-color" content="#120e0b">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Documentaries | Collier Entertainment</title>
-<meta name="description" content="Short documentaries from Collier Entertainment: Civil War days, the first Thanksgiving, and the butterflies in Jason Collier’s garden.">
+<meta name="description" content="Collier Entertainment documentaries, playing back to back: Civil War shorts, Lookout Mountain in three parts, Chickamauga, the first Thanksgiving, and the butterflies in Jason Collier’s garden.">
 <meta property="og:title" content="Documentaries | Collier Entertainment">
-<meta property="og:description" content="Short documentaries from Collier Entertainment: Civil War days, the first Thanksgiving, and the butterflies in Jason Collier’s garden.">
+<meta property="og:description" content="A documentary channel from Collier Entertainment. The films play one after another.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://collierentertainment.com/media/documentaries/shiloh.jpg">
+<meta property="og:image" content="https://collierentertainment.com/media/documentaries/lookout-mountain.jpg">
 <meta property="og:url" content="https://collierentertainment.com/documentaries.html">
 <meta property="og:site_name" content="Collier Entertainment">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Documentaries | Collier Entertainment">
-<meta name="twitter:description" content="Short documentaries from Collier Entertainment.">
-<meta name="twitter:image" content="https://collierentertainment.com/media/documentaries/shiloh.jpg">
+<meta name="twitter:description" content="A documentary channel from Collier Entertainment. The films play one after another.">
+<meta name="twitter:image" content="https://collierentertainment.com/media/documentaries/lookout-mountain.jpg">
 <link rel="canonical" href="https://collierentertainment.com/documentaries.html">
 <link rel="icon" href="icons/brand/ce3-icon-32.png?v=ce3" sizes="32x32" type="image/png">
 <link rel="icon" href="icons/brand/ce3-icon-48.png?v=ce3" sizes="48x48" type="image/png">
@@ -23,7 +23,7 @@
 <link rel="manifest" href="manifest.json?v=ce3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=IM+Fell+English+SC&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="polish.css">
 <link rel="stylesheet" href="assets/broadcast-theme/site.css">
@@ -31,8 +31,9 @@
 <script src="season.js?v=lite3"></script>
 <script src="app-mode.js?v=2"></script>
 <link rel="stylesheet" href="ce-site.css?v=5">
-<link rel="stylesheet" href="assets/refresh/refresh.css?v=6">
-<link rel="stylesheet" href="documentaries.css">
+<link rel="stylesheet" href="assets/refresh/refresh.css?v=7">
+<link rel="stylesheet" href="assets/channel/channel.css?v=3">
+<link rel="stylesheet" href="documentaries.css?v=3">
 </head>
 <body class="broadcast-lite">
 <div class="grain" aria-hidden="true"></div>
@@ -52,45 +53,85 @@
   <div class="doc-inner">
     <p class="doc-kicker">Collier Entertainment</p>
     <h1>Documentaries</h1>
-    <p class="doc-lede">Six short films. Tap a picture and it plays right here.</p>
+    <p class="doc-lede">The channel plays every film, one after another, then starts again. Tap a picture to bring that one on.</p>
+
+    <section class="ce-tv" id="channel" aria-label="Documentary channel">
+      <p class="ce-tv-mark">Collier Entertainment</p>
+      <div class="ce-tv-set">
+        <div class="ce-tv-screen">
+          <video id="ce-tv-video" playsinline webkit-playsinline muted preload="metadata"></video>
+          <div class="ce-tv-glass" aria-hidden="true"></div>
+          <p class="ce-tv-badge" id="ce-tv-badge" hidden>Part 1 of 3</p>
+          <div class="ce-tv-break" id="ce-tv-break" hidden>
+            <img id="ce-tv-break-img" alt="">
+            <p class="ce-tv-break-kicker">Station break</p>
+            <p class="ce-tv-break-title" id="ce-tv-break-title"></p>
+          </div>
+          <button type="button" class="ce-tv-tap" id="ce-tv-tap">Tap for sound</button>
+        </div>
+        <div class="ce-tv-readout">
+          <p class="ce-tv-label">Now playing</p>
+          <p class="ce-tv-title" id="ce-now"></p>
+          <p class="ce-tv-part" id="ce-part" hidden></p>
+          <p class="ce-tv-label">Coming up next</p>
+          <p class="ce-tv-next" id="ce-next"></p>
+        </div>
+        <div class="ce-tv-break-actions" id="ce-break-actions" hidden>
+          <button type="button" class="ce-tv-skip" id="ce-break-sound">Tap for sound</button>
+          <button type="button" class="ce-tv-skip" id="ce-tv-skip">Skip</button>
+        </div>
+        <div class="ce-tv-controls">
+          <button type="button" id="ce-prev">Previous</button>
+          <button type="button" id="ce-play" class="ce-tv-play">Play</button>
+          <button type="button" id="ce-nextbtn">Next</button>
+          <button type="button" id="ce-mute" aria-pressed="true" aria-label="Turn sound on">Sound</button>
+          <button type="button" id="ce-full">Full screen</button>
+        </div>
+      </div>
+      <audio id="ce-tv-spot" playsinline webkit-playsinline preload="none" controls></audio>
+    </section>
 
     <section class="doc-group" aria-labelledby="civil-war">
       <h2 id="civil-war">Civil War</h2>
       <div class="doc-grid">
-        <article class="doc-card">
-          <video controls playsinline preload="none" poster="media/documentaries/shiloh.jpg" width="720" height="1280" aria-label="Shiloh: Two Days of Thunder">
-            <source src="media/documentaries/shiloh.mp4" type="video/mp4">
-          </video>
+        <article class="doc-card" id="shiloh">
+          <button type="button" class="doc-poster-btn" data-play="shiloh" aria-label="Play Shiloh: Two Days of Thunder">
+            <img class="poster-v" src="media/documentaries/shiloh.jpg" alt="" width="720" height="1280">
+            <span class="doc-poster-play">Play</span>
+          </button>
           <div class="doc-copy">
             <h3>Shiloh: Two Days of Thunder</h3>
             <p>Two armies meet in the Tennessee woods, and the second day decides it.</p>
             <span class="doc-year">1862</span>
           </div>
         </article>
-        <article class="doc-card">
-          <video controls playsinline preload="none" poster="media/documentaries/charleston.jpg" width="720" height="1280" aria-label="Iron vs. Sumter: First Battle of Charleston Harbor">
-            <source src="media/documentaries/charleston.mp4" type="video/mp4">
-          </video>
+        <article class="doc-card" id="charleston">
+          <button type="button" class="doc-poster-btn" data-play="charleston" aria-label="Play Iron vs. Sumter: First Battle of Charleston Harbor">
+            <img class="poster-v" src="media/documentaries/charleston.jpg" alt="" width="720" height="1280">
+            <span class="doc-poster-play">Play</span>
+          </button>
           <div class="doc-copy">
             <h3>Iron vs. Sumter: First Battle of Charleston Harbor</h3>
             <p>Ironclads steam in to take the fort that started the war.</p>
             <span class="doc-year">1863</span>
           </div>
         </article>
-        <article class="doc-card">
-          <video controls playsinline preload="none" poster="media/documentaries/new-orleans-1862.jpg" width="720" height="1280" aria-label="Running the Gauntlet: How New Orleans Fell">
-            <source src="media/documentaries/new-orleans-1862.mp4" type="video/mp4">
-          </video>
+        <article class="doc-card" id="new-orleans">
+          <button type="button" class="doc-poster-btn" data-play="new-orleans" aria-label="Play Running the Gauntlet: How New Orleans Fell">
+            <img class="poster-v" src="media/documentaries/new-orleans-1862.jpg" alt="" width="720" height="1280">
+            <span class="doc-poster-play">Play</span>
+          </button>
           <div class="doc-copy">
             <h3>Running the Gauntlet: How New Orleans Fell</h3>
             <p>Ships run the forts, and the city at the mouth of the river falls.</p>
             <span class="doc-year">1862</span>
           </div>
         </article>
-        <article class="doc-card">
-          <video controls playsinline preload="none" poster="media/documentaries/sherman-march.jpg" width="720" height="1280" aria-label="To the Sea: Sherman's March">
-            <source src="media/documentaries/sherman-march.mp4" type="video/mp4">
-          </video>
+        <article class="doc-card" id="sherman">
+          <button type="button" class="doc-poster-btn" data-play="sherman" aria-label="Play To the Sea: Sherman’s March">
+            <img class="poster-v" src="media/documentaries/sherman-march.jpg" alt="" width="720" height="1280">
+            <span class="doc-poster-play">Play</span>
+          </button>
           <div class="doc-copy">
             <h3>To the Sea: Sherman’s March</h3>
             <p>An army cuts a path from Atlanta to the ocean.</p>
@@ -103,20 +144,22 @@
     <section class="doc-group" aria-labelledby="nature-history">
       <h2 id="nature-history">Nature &amp; History</h2>
       <div class="doc-grid">
-        <article class="doc-card">
-          <video controls playsinline preload="none" poster="media/documentaries/first-thanksgiving.jpg" width="720" height="1280" aria-label="The First Thanksgiving">
-            <source src="media/documentaries/first-thanksgiving.mp4" type="video/mp4">
-          </video>
+        <article class="doc-card" id="thanksgiving">
+          <button type="button" class="doc-poster-btn" data-play="thanksgiving" aria-label="Play The First Thanksgiving">
+            <img class="poster-v" src="media/documentaries/first-thanksgiving.jpg" alt="" width="720" height="1280">
+            <span class="doc-poster-play">Play</span>
+          </button>
           <div class="doc-copy">
             <h3>The First Thanksgiving</h3>
             <p>A harvest feast at Plymouth, in the autumn of 1621.</p>
             <span class="doc-year">1621</span>
           </div>
         </article>
-        <article class="doc-card">
-          <video controls playsinline preload="none" poster="media/documentaries/flying-messengers.jpg" width="720" height="1280" aria-label="Flying Messengers">
-            <source src="media/documentaries/flying-messengers.mp4" type="video/mp4">
-          </video>
+        <article class="doc-card" id="messengers">
+          <button type="button" class="doc-poster-btn" data-play="messengers" aria-label="Play Flying Messengers">
+            <img class="poster-v" src="media/documentaries/flying-messengers.jpg" alt="" width="720" height="1280">
+            <span class="doc-poster-play">Play</span>
+          </button>
           <div class="doc-copy">
             <h3>Flying Messengers</h3>
             <p>Butterflies in Jason’s garden, and how a moth is different.</p>
@@ -126,7 +169,40 @@
       </div>
     </section>
 
-    <p class="doc-credit">Period pictures in the Civil War and Thanksgiving films are public domain, from the Library of Congress, the Naval History and Heritage Command, and other public collections.</p>
+    <section class="doc-group" aria-labelledby="new-films">
+      <h2 id="new-films">Lookout Mountain and Chickamauga</h2>
+      <div class="doc-grid">
+        <article class="doc-card doc-card-feature" id="lookout">
+          <button type="button" class="doc-poster-btn" data-play="lookout" aria-label="Play Lookout Mountain: The Battle Above the Clouds, part 1 of 3">
+            <img class="poster-w" src="media/documentaries/lookout-mountain.jpg" alt="" width="1280" height="720">
+            <span class="doc-poster-play">Play</span>
+          </button>
+          <div class="doc-copy">
+            <h3>Lookout Mountain: The Battle Above the Clouds</h3>
+            <p class="doc-sub">One film, in three parts. They play in order.</p>
+            <ol class="doc-parts">
+              <li>Part 1 of 3 · 9:36</li>
+              <li>Part 2 of 3 · 7:35</li>
+              <li>Part 3 of 3 · 10:13</li>
+            </ol>
+            <span class="doc-year">1863</span>
+          </div>
+        </article>
+        <article class="doc-card" id="chickamauga">
+          <button type="button" class="doc-poster-btn" data-play="chickamauga" aria-label="Play Chickamauga, 1863">
+            <img class="poster-v" src="media/documentaries/chickamauga.jpg" alt="" width="720" height="1280">
+            <span class="doc-poster-play">Play</span>
+          </button>
+          <div class="doc-copy">
+            <h3>Chickamauga, 1863</h3>
+            <p>The gap in the line. About three minutes.</p>
+            <span class="doc-year">1863 · 3:02</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <p class="doc-credit">Period pictures in the Civil War and Thanksgiving films are public domain, from the Library of Congress, the Naval History and Heritage Command, and other public collections. The Lookout Mountain and Chickamauga pictures were painted for these films.</p>
   </div>
 </main>
 <footer>
@@ -135,6 +211,7 @@
   <span class="foot-links"><a href="https://www.amazon.com/stores/author/B0GDW74Y5S" target="_blank" rel="noopener">Amazon Author Page</a><a href="mailto:outdoorsolution@bellsouth.net">Email</a></span>
   <span class="foot-legal"><a href="app/">📲 Get the app</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a><a href="credits.html">Credits</a></span>
 </footer>
-<script src="main.js?v=pass3" defer></script>
+<script src="main.js?v=pass4" defer></script>
+<script src="documentaries.js?v=5" defer></script>
 </body>
 </html>

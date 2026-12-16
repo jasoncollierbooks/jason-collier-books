@@ -1,18 +1,329 @@
-/* Phone-first documentary shorts. Big type, big posters, one video per card. */
-.doc-page{padding:5.5rem 1rem 3rem}
-.doc-inner{max-width:1100px;margin:0 auto}
-.doc-kicker{font-family:"Cinzel",Georgia,serif;letter-spacing:.28em;text-transform:uppercase;color:#e4c27a;font-size:1rem;font-weight:700}
-.doc-page h1{font-family:"Cinzel",Georgia,serif;font-weight:900;font-size:clamp(2.4rem,8vw,4.4rem);line-height:.95;letter-spacing:.02em;margin:.35rem 0 .6rem;text-transform:uppercase}
-.doc-lede{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.35rem,4vw,1.7rem);line-height:1.35;max-width:38rem;margin:0 0 1.6rem}
-.doc-group{margin:0 0 2.2rem}
-.doc-group h2{font-family:"Cinzel",Georgia,serif;font-weight:700;font-size:clamp(1.6rem,5vw,2.2rem);letter-spacing:.06em;text-transform:uppercase;color:#f3ead7;border-bottom:1px solid rgba(228,194,122,.45);padding-bottom:.35rem;margin:0 0 1rem}
-.doc-grid{display:grid;gap:1.4rem}
-@media(min-width:720px){.doc-grid{grid-template-columns:1fr 1fr}}
-@media(min-width:1100px){.doc-grid{grid-template-columns:1fr 1fr 1fr}}
-.doc-card{background:rgba(16,12,8,.72);border:1px solid rgba(228,194,122,.35);border-radius:12px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.45)}
-.doc-card video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;object-fit:contain}
-.doc-card .doc-copy{padding:1rem 1rem 1.15rem}
-.doc-card h3{font-family:"Cinzel",Georgia,serif;font-weight:700;font-size:clamp(1.35rem,4vw,1.7rem);line-height:1.15;margin:0 0 .4rem}
-.doc-card p{font-size:1.2rem;line-height:1.35;margin:0 0 .55rem}
-.doc-year{display:inline-block;min-height:44px;line-height:44px;padding:0 .9rem;border-radius:999px;border:1px solid rgba(228,194,122,.55);color:#e4c27a;font-weight:700;letter-spacing:.08em}
-.doc-credit{font-size:1.05rem;line-height:1.45;color:#d9cbb6;max-width:40rem;margin:0}
+/* Phone-first documentary channel. The set is the old Past Inspirations
+   television, redrawn for the title-card look. */
+.doc-page { padding: 5.5rem 1rem 3rem; }
+.doc-inner { max-width: 1100px; margin: 0 auto; }
+.doc-kicker {
+  font-family: "Libre Caslon Text", Georgia, serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #f0c6a8;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+}
+.doc-page h1 {
+  font-family: Cinzel, Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(2.6rem, 10vw, 5rem);
+  line-height: .92;
+  margin: .3rem 0 .55rem;
+  text-transform: uppercase;
+  color: #fff8f0;
+  -webkit-text-stroke: 3px #140a06;
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 #140a06, 0 10px 18px rgba(0, 0, 0, .75);
+}
+.doc-lede {
+  font-family: "Libre Caslon Text", Georgia, serif;
+  font-size: clamp(1.25rem, 4vw, 1.55rem);
+  line-height: 1.4;
+  color: #f0c6a8;
+  max-width: 40rem;
+  margin: 0 0 1.2rem;
+}
+
+.ce-tv { margin: 0 0 1.8rem; scroll-margin-top: 4.75rem; }
+.ce-tv-mark {
+  margin: 0 0 .45rem;
+  font-family: Cinzel, Georgia, serif;
+  font-weight: 900;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #f0c668;
+  font-size: 1.05rem;
+}
+.ce-tv-set {
+  background:
+    linear-gradient(180deg, rgba(255, 236, 210, .08), transparent 18%),
+    linear-gradient(165deg, #2a1812 0%, #140c09 55%, #0c0806 100%);
+  border: 2px solid #f0c668;
+  border-radius: 18px;
+  padding: .8rem;
+  box-shadow: 0 22px 40px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(240, 198, 104, .25);
+}
+.ce-tv-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .85), 0 0 0 1px rgba(240, 198, 104, .35);
+}
+.ce-tv-screen video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+.ce-tv-glass {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .08), transparent 22%),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .45) 100%);
+}
+.ce-tv-badge {
+  position: absolute;
+  left: 50%;
+  top: .6rem;
+  transform: translateX(-50%);
+  z-index: 2;
+  margin: 0;
+  padding: .45rem .9rem;
+  border-radius: 999px;
+  border: 2px solid #f0c668;
+  background: linear-gradient(180deg, #c43a28, #962d28);
+  color: #fff;
+  font-family: Cinzel, Georgia, serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .4);
+}
+.ce-tv-break {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: .8rem;
+  background: rgba(8, 5, 3, .92);
+  text-align: center;
+}
+.ce-tv-break[hidden] { display: none; }
+.ce-tv-break img {
+  width: min(46%, 9rem);
+  height: auto;
+  max-height: 42%;
+  object-fit: contain;
+  border-radius: 6px;
+  border: 1px solid rgba(240, 198, 104, .5);
+  background: #000;
+}
+.ce-tv-break-kicker {
+  margin: 0;
+  font-family: "Libre Caslon Text", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #f0c6a8;
+  font-size: 1.05rem;
+}
+.ce-tv-break-title {
+  margin: 0;
+  font-family: Cinzel, Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(1.35rem, 4vw, 2rem);
+  color: #fff8f0;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+.ce-tv-skip, .ce-tv-tap, .ce-tv-controls button {
+  font-family: Cinzel, Georgia, serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(180deg, #c43a28, #962d28);
+  border: 2px solid #f0c668;
+  border-radius: 999px;
+  min-height: 58px;
+  padding: .7rem 1.2rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.ce-tv-skip { min-width: min(100%, 16rem); }
+.ce-tv-tap {
+  position: absolute;
+  left: .5rem;
+  right: .5rem;
+  bottom: .5rem;
+  z-index: 4;
+  width: auto;
+}
+.ce-tv-tap[hidden] { display: none; }
+.ce-tv-readout { padding: .85rem .2rem .2rem; }
+.ce-tv-label {
+  margin: .55rem 0 .15rem;
+  font-family: Cinzel, Georgia, serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #f0c668;
+}
+.ce-tv-title, .ce-tv-next {
+  margin: 0;
+  font-family: Cinzel, Georgia, serif;
+  font-weight: 900;
+  color: #fff8f0;
+  line-height: 1.12;
+  text-shadow: 0 2px 0 #140a06;
+}
+.ce-tv-title { font-size: clamp(1.55rem, 4.6vw, 2.3rem); }
+.ce-tv-next { font-size: clamp(1.35rem, 4vw, 1.9rem); color: #f0c6a8; }
+.ce-tv-part {
+  margin: .2rem 0 0;
+  font-family: Cinzel, Georgia, serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #f4e8cc;
+}
+.ce-tv-break-actions { display: grid; gap: .55rem; margin-top: .75rem; }
+.ce-tv-break-actions[hidden] { display: none; }
+.ce-tv-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .55rem;
+  margin-top: .85rem;
+}
+.ce-tv-controls .ce-tv-play { grid-column: 1 / -1; font-size: 1.35rem; min-height: 64px; }
+@media (min-width: 800px) {
+  .ce-tv-controls { grid-template-columns: repeat(5, 1fr); }
+  .ce-tv-controls .ce-tv-play { grid-column: auto; }
+}
+#ce-tv-spot {
+  display: block !important;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+#channel:fullscreen, #channel:-webkit-full-screen {
+  background: #0c0806;
+  overflow: auto;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.doc-group { margin: 0 0 2.2rem; }
+.doc-group h2 {
+  font-family: Cinzel, Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(1.7rem, 5vw, 2.4rem);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #fff8f0;
+  border-bottom: 2px solid rgba(240, 198, 104, .65);
+  padding-bottom: .35rem;
+  margin: 0 0 1rem;
+  -webkit-text-stroke: 1px #140a06;
+  paint-order: stroke fill;
+}
+.doc-grid { display: grid; gap: 1.2rem; }
+@media (min-width: 720px) { .doc-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .doc-grid { grid-template-columns: 1fr 1fr 1fr; } }
+.doc-card {
+  background: rgba(16, 10, 8, .86);
+  border: 1px solid rgba(240, 198, 104, .5);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.doc-card.is-on { border-color: #f0c668; box-shadow: 0 0 0 2px #f0c668; }
+.doc-card-feature { grid-column: 1 / -1; }
+.doc-poster-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #000;
+  cursor: pointer;
+  color: #fff;
+}
+.doc-poster-btn img { display: block; width: 100%; height: auto; object-fit: cover; background: #000; }
+.doc-poster-btn img.poster-v { aspect-ratio: 9 / 16; }
+.doc-poster-btn img.poster-w { aspect-ratio: 16 / 9; max-height: 28rem; }
+.doc-poster-play {
+  position: absolute;
+  left: .7rem;
+  bottom: .7rem;
+  padding: .55rem 1rem;
+  border-radius: 999px;
+  border: 2px solid #f0c668;
+  background: linear-gradient(180deg, #c43a28, #962d28);
+  font-family: Cinzel, Georgia, serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.doc-card.is-on .doc-poster-play { background: #f0c668; color: #1a1008; border-color: #fff8f0; }
+.doc-copy { padding: 1rem 1rem 1.15rem; }
+.doc-card h3 {
+  font-family: Cinzel, Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(1.35rem, 4vw, 1.7rem);
+  line-height: 1.15;
+  margin: 0 0 .35rem;
+  color: #fff8f0;
+  text-transform: uppercase;
+}
+.doc-card p { font-size: 1.2rem; line-height: 1.4; margin: 0 0 .55rem; color: #f4e8cc; }
+.doc-sub {
+  font-family: "Libre Caslon Text", Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #f0c6a8 !important;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.doc-parts { margin: 0 0 .7rem; padding: 0; list-style: none; }
+.doc-parts li {
+  font-family: Cinzel, Georgia, serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #fff;
+  background: linear-gradient(180deg, #c43a28, #962d28);
+  border: 2px solid #f0c668;
+  border-radius: 999px;
+  display: inline-block;
+  margin: 0 .4rem .4rem 0;
+  padding: .35rem .8rem;
+}
+.doc-year {
+  display: inline-block;
+  min-height: 44px;
+  line-height: 44px;
+  padding: 0 .95rem;
+  border-radius: 999px;
+  border: 2px solid #f0c668;
+  background: linear-gradient(180deg, #c43a28, #962d28);
+  color: #fff;
+  font-family: Cinzel, Georgia, serif;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+.doc-credit {
+  font-size: 1.1rem;
+  line-height: 1.45;
+  color: #f4e8cc;
+  max-width: 42rem;
+  margin: 0;
+}
