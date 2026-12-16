@@ -1,0 +1,220 @@
+/* Documentary-channel look, matched to the YouTube title cards.
+   Loaded after refresh.css on the public pages. Games, the lab bench,
+   the novel manuscript, and the Gazette keep their own type. */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=IM+Fell+English+SC&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap");
+
+:is(body.broadcast, body.broadcast-lite):not(.page-studio) {
+  font-size: 1.2rem !important;
+}
+:is(body.broadcast, body.broadcast-lite) {
+  background-color: #120e0b !important;
+  background-image:
+    linear-gradient(180deg, rgba(8, 6, 4, .8) 0%, rgba(16, 10, 8, .5) 24%, rgba(10, 8, 6, .58) 62%, rgba(8, 6, 4, .88) 100%),
+    radial-gradient(ellipse at 50% 0%, rgba(240, 198, 168, .2), transparent 46%),
+    url("landscape.jpg") !important;
+  background-size: auto, auto, cover !important;
+  background-position: center, center, center 32% !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  color: #f4e8cc !important;
+  font-family: "Libre Caslon Text", Georgia, "Times New Roman", serif !important;
+  line-height: 1.5 !important;
+}
+@media (max-width: 900px) {
+  :is(body.broadcast, body.broadcast-lite) { background-attachment: scroll !important; }
+}
+
+/* Dim vignette. It never takes clicks, and it stays under the menu. */
+:is(body.broadcast, body.broadcast-lite)::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 46%, rgba(0, 0, 0, .58) 100%);
+}
+
+:is(body.broadcast, body.broadcast-lite) :is(h1, h2, .hero-name, .end-name, .page-head h1, .ab-h, .game-title):not(:is(.pkg, .novel-paper, .novel-sheet, .tw, .lab-terminal, .lab-log, .lab-rig) *) {
+  font-family: Cinzel, Georgia, serif !important;
+  font-weight: 900 !important;
+  font-style: normal !important;
+  text-transform: uppercase !important;
+  letter-spacing: .03em !important;
+  color: #fff8f0 !important;
+  -webkit-text-stroke: 1.5px #140a06;
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 #140a06, 0 8px 16px rgba(0, 0, 0, .72) !important;
+}
+:is(body.broadcast, body.broadcast-lite) h1:not(:is(.pkg, .novel-paper, .novel-sheet, .tw, .lab-terminal, .lab-log, .lab-rig, .hero-name) *) {
+  -webkit-text-stroke: 2px #140a06;
+  font-size: clamp(2.3rem, 8vw, 4.6rem) !important;
+  line-height: .95 !important;
+}
+/* The homepage name is sized to fit the screen, including the stroke. */
+body.broadcast .hero-name {
+  font-size: min(4.6rem, calc((100vw - 88px) / 11.2)) !important;
+  letter-spacing: .02em !important;
+  line-height: .95 !important;
+  -webkit-text-stroke: 1px #140a06;
+  overflow: visible;
+}
+:is(body.broadcast, body.broadcast-lite) .hero-name span {
+  font-family: Cinzel, Georgia, serif !important;
+  font-weight: 900 !important;
+  color: #fff8f0 !important;
+  -webkit-text-stroke: 1px #140a06;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 #140a06, 0 8px 16px rgba(0, 0, 0, .7) !important;
+}
+:is(body.broadcast, body.broadcast-lite) .hero-name span:last-child { color: #f0c6a8 !important; }
+
+:is(body.broadcast, body.broadcast-lite) :is(.kicker, .doc-kicker, .excerpt-label, .script, .games-lede, .page-head > p, .hero-line, .doc-lede) {
+  font-family: "Libre Caslon Text", Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #f0c6a8 !important;
+  letter-spacing: .04em !important;
+}
+:is(body.broadcast, body.broadcast-lite) :is(.kicker, .doc-kicker, .excerpt-label, .script) {
+  text-transform: uppercase !important;
+  font-size: 1.15rem !important;
+}
+:is(body.broadcast, body.broadcast-lite) :is(main p, main li, .catalog-card p, .ab-note, .game-text, .choice-line) {
+  font-family: "Libre Caslon Text", Georgia, serif;
+  color: #f4e8cc;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+:is(body.broadcast, body.broadcast-lite) .brand {
+  font-family: Cinzel, Georgia, serif !important;
+  font-weight: 900 !important;
+  font-size: clamp(1.15rem, 3vw, 1.55rem) !important;
+  letter-spacing: .08em !important;
+  color: #fff8f0 !important;
+  text-shadow: 0 2px 0 #140a06, 0 6px 12px rgba(0, 0, 0, .7) !important;
+}
+:is(body.broadcast, body.broadcast-lite) .brand span {
+  font-family: Cinzel, Georgia, serif !important;
+  font-weight: 900 !important;
+  color: #f0c6a8 !important;
+  letter-spacing: .14em !important;
+}
+:is(body.broadcast, body.broadcast-lite) :is(.nav-link, .nav-label, .nav-small a, .nav-menu a) {
+  font-family: Cinzel, Georgia, serif !important;
+  font-weight: 700 !important;
+  font-size: 1.05rem !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase !important;
+  color: #f4e8cc !important;
+}
+:is(body.broadcast, body.broadcast-lite) :is(.nav-link.on, .nav-link:hover, .nav-small a:hover) {
+  color: #f0c668 !important;
+}
+:is(body.broadcast, body.broadcast-lite) .nav-toggle {
+  min-width: 52px !important;
+  min-height: 52px !important;
+  border: 2px solid #f0c668 !important;
+  border-radius: 12px !important;
+}
+@media (max-width: 860px) {
+  :is(body.broadcast, body.broadcast-lite) .nav.open :is(.nav-link, .nav-small a) {
+    font-size: 1.25rem !important;
+    padding: .85rem 1rem !important;
+  }
+}
+
+/* Oxblood pills with a gold edge. Not used on the lab bench or the studio tools. */
+:is(body.broadcast, body.broadcast-lite) :is(a, button, span).btn:not(:is(.lab-rig, .lab-terminal, .page-studio) *) {
+  font-family: Cinzel, Georgia, serif !important;
+  font-weight: 700 !important;
+  font-size: 1.15rem !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  color: #fff !important;
+  background: linear-gradient(180deg, #c43a28 0%, #962d28 100%) !important;
+  background-image: linear-gradient(180deg, #c43a28 0%, #962d28 100%) !important;
+  border: 2px solid #f0c668 !important;
+  border-radius: 999px !important;
+  min-height: 52px !important;
+  padding: .8rem 1.3rem !important;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, .45) !important;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .4);
+}
+:is(body.broadcast, body.broadcast-lite) :is(.ce-hub a, .ab-jump a, .end-nav a) {
+  font-family: Cinzel, Georgia, serif !important;
+  font-weight: 700 !important;
+  font-size: 1.1rem !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  color: #fff !important;
+  background: linear-gradient(180deg, #c43a28, #962d28) !important;
+  border: 2px solid #f0c668 !important;
+  border-radius: 999px !important;
+  min-height: 52px !important;
+  padding: .7rem 1.1rem !important;
+  text-decoration: none !important;
+}
+
+:is(body.broadcast, body.broadcast-lite) .page-head,
+:is(body.broadcast, body.broadcast-lite) .catalog .page-head {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+:is(body.broadcast, body.broadcast-lite) .page-head::before,
+:is(body.broadcast, body.broadcast-lite) .page-head::after { display: none !important; }
+
+:is(body.broadcast, body.broadcast-lite) :is(.catalog-card, .game-card, .doc-card, .ab-book) {
+  background: rgba(16, 10, 8, .86) !important;
+  border: 1px solid rgba(240, 198, 104, .55) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .45) !important;
+}
+
+:is(body.broadcast, body.broadcast-lite) footer {
+  font-family: "Libre Caslon Text", Georgia, serif !important;
+  font-size: 1.15rem !important;
+  color: #f4e8cc !important;
+  background: rgba(8, 6, 4, .92) !important;
+  border-top: 2px solid #f0c668 !important;
+}
+:is(body.broadcast, body.broadcast-lite) footer :is(.ce-foot-wm, .end-name),
+:is(body.broadcast, body.broadcast-lite) .end-name {
+  font-family: Cinzel, Georgia, serif !important;
+  font-weight: 900 !important;
+  color: #fff8f0 !important;
+}
+:is(body.broadcast, body.broadcast-lite) footer a,
+:is(body.broadcast, body.broadcast-lite) main a:not(.btn):not(.nav-link):not(.brand):not(.ce-hub a):not(.choice):not(.rf-tile):not(.catalog-cover):not(.doc-poster-btn) {
+  color: #f0c668;
+}
+
+/* Play page feature card keeps working; only the paint changes. */
+body.broadcast-lite .th-feature {
+  background: rgba(16, 10, 8, .9) !important;
+  border: 2px solid #f0c668 !important;
+  color: #f4e8cc !important;
+  box-shadow: none !important;
+}
+body.broadcast-lite .th-feature strong {
+  font-family: Cinzel, Georgia, serif !important;
+  font-weight: 900 !important;
+  color: #fff8f0 !important;
+  font-size: 1.8rem !important;
+  text-transform: uppercase !important;
+}
+body.broadcast-lite .th-feature .kicker { color: #f0c6a8 !important; font-size: 1.05rem !important; }
+body.broadcast-lite .th-feature span { color: #f4e8cc !important; }
+body.broadcast-lite .th-feature span > span:last-of-type {
+  background: linear-gradient(180deg, #c43a28, #962d28) !important;
+  color: #fff !important;
+  border: 2px solid #f0c668 !important;
+  font-family: Cinzel, Georgia, serif !important;
+  font-size: 1.15rem !important;
+  border-radius: 999px !important;
+}
+
+:is(body.broadcast, body.broadcast-lite) :focus-visible {
+  outline: 3px solid #f0c668 !important;
+  outline-offset: 3px;
+}

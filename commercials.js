@@ -139,7 +139,9 @@
 
   var BLOCKED = [
     "audiobooks.html",
-    "studio.html"
+    "studio.html",
+    /* The documentary channel runs its own breaks between films. */
+    "documentaries.html"
   ];
 
   var ids = Object.keys(SPOTS);
